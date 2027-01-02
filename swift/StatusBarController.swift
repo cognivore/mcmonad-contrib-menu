@@ -296,11 +296,11 @@ package final class StatusBarController: NSObject, NSMenuDelegate {
         if windows.isEmpty { submenu.addNote("(no windows)") }
         // Each window appears both in the submenu and directly below its workspace.
         for window in windows {
+            guard let target = window.target else { continue }
             let title = titleForWindow(window)
-            let id = window.windowId, pid = window.pid
             for (list, depth) in [(submenu, 0), (menu, 1)] {
                 list.addAction(title, for: self, checked: window.isFocused, indentation: depth) {
-                    $0.desktop.focus(id, pid)
+                    $0.desktop.focus(target)
                 }
             }
         }

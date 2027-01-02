@@ -25,9 +25,9 @@ enum StatusBarChecks {
         var tags: [String] = []
         var actions: [Action] = []
 
-        func focus(_ id: UInt32, _ pid: Int32) {
-            #expect(pid == 11)
-            focused.append(id)
+        func focus(_ target: WindowTarget) {
+            #expect(target.pid == 11)
+            focused.append(target.windowId)
         }
 
         func view(_ tag: String) { tags.append(tag) }
